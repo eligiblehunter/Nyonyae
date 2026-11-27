@@ -8,6 +8,63 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+/* PAGE SWITCHING */
+
+.home-page,
+.order-page {
+  display: none;
+}
+
+.home-page.active,
+.order-page.active {
+  display: block;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  background: #111111;
+  border-top: 1px solid #333333;
+  padding: 10px 14px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  color: #aaaaaa;
+  font-weight: 800;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.nav-tab.active {
+  background: #C5FF41;
+  color: #111111;
+}
+
+/* ROOM FOR BOTTOM NAV */
+
+body {
+  padding-bottom: 80px;
+}
+
+/* CART ABOVE NAV */
+
+.floating-cart {
+  bottom: 78px;
+}
+
 <style>
 :root {
   --black: #111111;
