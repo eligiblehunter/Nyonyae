@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUNCH CLUB® — Good Food. Good Mood.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #111111;
+  --cream: #F4F0E8;
+  --lime: #C5FF41;
+  --blue: #635BFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.cart-btn {
+  border: none;
+  background: var(--black);
+  color: white;
+  border-radius: 50px;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+
+.hero {
+  padding: 25px 20px 30px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--lime);
+  padding: 8px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(55px, 14vw, 105px);
+  font-weight: 700;
+  line-height: .88;
+  letter-spacing: -5px;
+}
+
+.hero h1 span {
+  color: #635BFF;
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 350px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 330px;
+  margin-top: 25px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ded7c8;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.marquee {
+  background: var(--black);
+  color: var(--lime);
+  padding: 17px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.menu-section {
+  padding: 45px 20px;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 25px;
+}
+
+.section-top h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 43px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.section-top p {
+  font-size: 12px;
+  color: #666;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.product {
+  min-width: 0;
+}
+
+.product-image {
+  position: relative;
+  background: #e5dfd4;
+  border-radius: 17px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  padding-top: 11px;
+}
+
+.product-info h3 {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.product-info p {
+  color: #777;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 6px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.add-btn {
+  background: var(--lime);
+  color: var(--black);
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.about {
+  background: var(--black);
+  color: var(--cream);
+  padding: 50px 22px;
+}
+
+.about small {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.about h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 46px;
+  letter-spacing: -2px;
+  line-height: .95;
+  margin: 20px 0;
+}
+
+.about p {
+  font-size: 14px;
+  color: #c4c4c4;
+  line-height: 1.8;
+}
+
+.promo {
+  margin: 25px 20px;
+  background: var(--lime);
+  padding: 30px 22px;
+  border-radius: 22px;
+}
+
+.promo h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.promo p {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 30px 20px 100px;
+}
+
+footer p {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* CART */
+
+.cart-panel {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: none;
+  z-index: 1000;
+}
+
+.cart-panel.active {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cart-box {
+  background: var(--cream);
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  padding: 25px 20px;
+  overflow-y: auto;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.cart-header h2 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.close-btn {
+  border: none;
+  background: var(--black);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.cart-items {
+  margin-bottom: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+  gap: 10px;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h4 {
+  font-size: 14px;
+}
+
+.cart-item-info p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: var(--lime);
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.cart-total {
+  font-size: 20px;
+  font-weight: 800;
+  padding: 20px 0;
+}
+
+.checkout-form {
+  display: grid;
+  gap: 12px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  background: white;
+  padding: 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.checkout-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.checkout-btn {
+  background: var(--black);
+  color: var(--lime);
+  border: none;
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.floating-cart {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: var(--lime);
+  color: var(--black);
+  padding: 17px 20px;
+  border: 2px solid var(--black);
+  border-radius: 50px;
+  font-weight: 800;
+  display: none;
+  z-index: 99;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 768px) {
+  header {
+    padding: 25px 6%;
+  }
+
+  .hero {
+    padding: 50px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero-image {
+    height: 480px;
+    margin: 0;
+  }
+
+  .hero h1 {
+    font-size: 100px;
+  }
+
+  .menu-section {
+    padding: 70px 6%;
+  }
+
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+
+  .section-top h2 {
+    font-size: 65px;
+  }
+
+  .about {
+    padding: 80px 10%;
+  }
+
+  .about h2 {
+    font-size: 75px;
+  }
+
+  .promo {
+    margin: 40px 6%;
+    padding: 50px;
+  }
+
+  .promo h2 {
+    font-size: 65px;
+  }
+
+  .cart-box {
+    border-radius: 25px 0 0 25px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  header {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 22px 16px;
+  }
+
+  .hero h1 {
+    font-size: 55px;
+    letter-spacing: -3px;
+  }
+
+  .menu-section {
+    padding: 40px 16px;
+  }
+
+  .section-top h2 {
+    font-size: 36px;
+  }
+
+  .products {
+    gap: 10px;
+  }
+
+  .product-info h3 {
+    font-size: 13px;
+  }
+
+  .product-bottom {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MUNCH CLUB®</div>
+  <button class="cart-btn" onclick="openCart()">BAG <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">GOOD FOOD. GOOD MOOD.</div>
+    <h1>HUNGRY?<br><span>WE GOT</span><br>YOU.</h1>
+    <p>Not just food. It's a mood. Good food, bold flavors, and a little happiness in every bite.</p>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Delicious burger">
+  </div>
+</section>
+
+<div class="marquee">
+  GOOD FOOD • GOOD MOOD • GOOD FOOD • GOOD MOOD
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="section-top">
+    <div>
+      <p>MADE TO MAKE YOU HAPPY</p>
+      <h2>OUR MENU.</h2>
+    </div>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about">
+  <small>WHO WE ARE</small>
+  <h2>NOT JUST FOOD.<br>IT'S A MOOD.</h2>
+  <p>We believe good food can turn an ordinary day into a better one. Simple ingredients, bold flavors, and made with love. Welcome to MUNCH CLUB.</p>
+</section>
+
+<section class="promo">
+  <h2>YOUR CRAVINGS.<br>OUR MISSION.</h2>
+  <p>Whatever your mood, there's something waiting for you.</p>
+</section>
+
+<footer>
+  <div class="logo">MUNCH CLUB®</div>
+  <p>GOOD FOOD. GOOD MOOD.</p>
+  <p>© 2026 MUNCH CLUB</p>
+</footer>
+
+<button class="floating-cart" id="floatingCart" onclick="openCart()">
+  🛍 VIEW YOUR BAG · <span id="floatingCount">0</span> ITEMS
+</button>
+
+<div class="cart-panel" id="cartPanel" onclick="closeCartOutside(event)">
+  <div class="cart-box">
+    <div class="cart-header">
+      <h2>YOUR BAG 🛍</h2>
+      <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">TOTAL: Rp0</div>
+
+    <form class="checkout-form" onsubmit="checkout(event)">
+      <input id="customerName" placeholder="Nama kamu" required>
+      <input id="customerPhone" type="tel" placeholder="Nomor WhatsApp" required>
+      <textarea id="customerAddress" placeholder="Alamat pengantaran lengkap" required></textarea>
+      <textarea id="customerNote" placeholder="Catatan pesanan (opsional)"></textarea>
+      <button class="checkout-btn" type="submit">ORDER VIA WHATSAPP</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const whatsappNumber = "6281234567890"; // GANTI DENGAN NOMOR WA BISNIS
+
+const menu = [
+  {
+    id: 1,
+    name: "Classic Smash",
+    desc: "Beef • Cheese • Special Sauce",
+    price: 35000,
+    category: "Burger",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 2,
+    name: "Crispy Chicken",
+    desc: "Crispy chicken • Fresh veggies",
+    price: 32000,
+    category: "Burger",
+    image: "https://images.unsplash.com/photo-1606755962771-1f3d1f2f1f4b?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 3,
+    name: "Chicken Rice",
+    desc: "Chicken • Rice • Signature sauce",
+    price: 28000,
+    category: "Rice Bowl",
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 4,
+    name: "Loaded Fries",
+    desc: "Fries • Cheese • Seasoning",
+    price: 22000,
+    category: "Snack",
+    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 5,
+    name: "Choco Shake",
+    desc: "Chocolate • Milk • Ice cream",
+    price: 18000,
+    category: "Drink",
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 6,
+    name: "Spicy Rice",
+    desc: "Rice • Chicken • Spicy sauce",
+    price: 30000,
+    category: "Rice Bowl",
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+  }
+];
+
+let cart = [];
+
+function rupiah(value) {
+  return "Rp" + value.toLocaleString("id-ID");
+}
+
+function renderProducts() {
+  const container = document.getElementById("products");
+
+  container.innerHTML = menu.map(item => `
+    <div class="product">
+      <div class="product-image">
+        <img src="${item.image}" alt="${item.name}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="product-bottom">
+          <span class="price">${rupiah(item.price)}</span>
+          <button class="add-btn" onclick="addToCart(${item.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function addToCart(id) {
+  const item = menu.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({...item, qty: 1});
+  }
+
+  renderCart();
+}
+
+function changeQty(id, amount) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.qty += amount;
+
+  if (item.qty <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("floatingCount").textContent = count;
+
+  const floating = document.getElementById("floatingCart");
+  floating.style.display = count > 0 ? "block" : "none";
+
+  document.getElementById("cartItems").innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>${rupiah(item.price)} × ${item.qty}</p>
+      </div>
+      <div class="quantity">
+        <button onclick="changeQty(${item.id}, -1)">−</button>
+        <span>${item.qty}</span>
+        <button onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("cartTotal").textContent = "TOTAL: " + rupiah(total);
+}
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("active");
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("active");
+}
+
+function closeCartOutside(event) {
+  if (event.target.id === "cartPanel") {
+    closeCart();
+  }
+}
+
+function checkout(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value;
+  const phone = document.getElementById("customerPhone").value;
+  const address = document.getElementById("customerAddress").value;
+  const note = document.getElementById("customerNote").value;
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  let message = `HALO MUNCH CLUB!%0A%0ASaya mau order:%0A%0A`;
+
+  cart.forEach(item => {
+    message += `• ${item.name} x${item.qty} — ${rupiah(item.price * item.qty)}%0A`;
+  });
+
+  message += `%0ATOTAL: ${rupiah(total)}%0A%0A`;
+  message += `Nama: ${name}%0A`;
+  message += `WhatsApp: ${phone}%0A`;
+  message += `Alamat: ${address}%0A`;
+  message += `Catatan: ${note || "-"}`;
+
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + message, "_blank");
+}
+
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>
